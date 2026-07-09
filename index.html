@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Identifikasi Tanaman Menggunakan AI</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🌿 Identifikasi Tanaman Menggunakan AI</h1>
+
+    <p class="github-link">
+        <a href="https://github.com/search?q=plant+identification+ai&type=repositories" target="_blank" rel="noopener noreferrer">
+            Lihat referensi GitHub untuk identifikasi tanaman AI
+        </a>
+    </p>
+
+    <div class="uploader">
+        <label class="file-label">Pilih Gambar
+            <input type="file" id="imageUpload" accept="image/*">
+        </label>
+    </div>
+
+    <div class="preview-wrap">
+        <img id="preview" alt="Preview gambar">
+        <button class="detect-btn" onclick="predict()">Identifikasi</button>
+    </div>
+
+    <h2>Hasil Prediksi</h2>
+
+    <div id="result" class="result-card">
+        <img id="resultThumb" class="thumb" alt="thumbnail">
+        <div class="result-content">
+            <p id="resultText">Belum ada hasil.</p>
+            <p id="explanationText"></p>
+            <h3 id="preventionTitle">Tips Pencegahan Hama</h3>
+            <ul id="preventionList" class="prevention-list"></ul>
+            <div class="confirm-area">
+                <label for="speciesSelect">Jenis tanaman jika berbeda:</label>
+                <select id="speciesSelect">
+                    <option value="">-- Pilih jenis (opsional) --</option>
+                    <option value="Bonsai">Bonsai (umum)</option>
+                    <option value="Ficus">Ficus (Beringin/Bonsai Ficus)</option>
+                    <option value="Serut">Serut (Zelkova/Serut)</option>
+                    <option value="Juniper">Juniper (Bonsai Juniper)</option>
+                    <option value="Pine">Pine (Pinus/Bonsai Pinus)</option>
+                    <option value="Azalea">Azalea (Satsuki)</option>
+                    <option value="Camellia">Camellia (Bonsai Camellia)</option>
+                    <option value="Beringin">Beringin (Ficus benjamina)</option>
+                </select>
+                <button id="confirmSpeciesBtn">Konfirmasi Jenis</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
